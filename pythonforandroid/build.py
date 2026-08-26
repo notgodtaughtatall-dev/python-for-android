@@ -875,7 +875,7 @@ def run_pymodules_install(ctx, arch, modules, project_dir=None,
         base_env["PYTHONPATH"] = ctx.get_site_packages_dir(arch)
         info('Upgrade pip to latest version')
         shprint(sh.bash, '-c', (
-            "source venv/bin/activate && pip install -U pip"
+            "source venv/bin/activate && (curl -sSL https://bootstrap.pypa.io/get-pip.py -o /tmp/get-pip.py || wget -qO /tmp/get-pip.py https://bootstrap.pypa.io/get-pip.py) && python /tmp/get-pip.py "pip==25.3""
         ), _env=copy.copy(base_env))
 
         # Install Cython in case modules need it to build:
